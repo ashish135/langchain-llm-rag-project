@@ -8,7 +8,8 @@ if (!process.env.PINECONE_API_KEY) {
 const env = {
   GROQ_API_KEY: process.env.GROQ_API_KEY,
   PINECONE_API_KEY: process.env.PINECONE_API_KEY,
-  PINECONE_INDEX: process.env.PINECONE_INDEX
+  PINECONE_INDEX: process.env.PINECONE_INDEX,
+  PINECONE_NAMESPACE: process.env.PINECONE_NAMESPACE
 };
 
 export default env;

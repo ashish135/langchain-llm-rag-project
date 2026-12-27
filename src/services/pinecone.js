@@ -1,10 +1,10 @@
 import { Pinecone } from '@pinecone-database/pinecone';
 import { PineconeEmbeddings, PineconeStore } from '@langchain/pinecone'
-
-import env from '../config/env';
+import env from '../config/env.js';
 
 export const embeddings = new PineconeEmbeddings({
   model: "multilingual-e5-large",
+  apiKey: env.PINECONE_API_KEY
 });
 
 const pc = new Pinecone({
@@ -12,9 +12,8 @@ const pc = new Pinecone({
 });
 
 export const pineconeIndex = pc.Index(env.PINECONE_INDEX);
-export const pineconeNamespace = "demotech-company";
 export const vectorStore = new PineconeStore(embeddings, {
   pineconeIndex,
-  pineconeNamespace,
+  namespace: env.PINECONE_NAMESPACE,
   maxConcurrency: 5,
 });
